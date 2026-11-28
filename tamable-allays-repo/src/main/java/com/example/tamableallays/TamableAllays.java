@@ -15,6 +15,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -70,10 +71,17 @@ public class TamableAllays implements ModInitializer {
 
         // 3) Хозяин: Shift + ПКМ пустой рукой переключает «сидит / следует»
         if (player.isSneaking() && stack.isEmpty()) {
+            long now = world.getTime();
+            // Майнкрафт шлёт два пакета на один клик: второй игнорируем
+            if (now - tame.getAllayLastToggleTime() < 5) {
+                return ActionResult.SUCCESS;
+            }
+            tame.setAllayLastToggleTime(now);
+
             boolean sit = !tame.isAllaySitting();
             tame.setAllaySitting(sit);
             if (sit) {
-                allay.setVelocity(net.minecraft.util.math.Vec3d.ZERO);
+                allay.setVelocity(Vec3d.ZERO);
                 allay.getNavigation().stop();
             }
             player.sendMessage(Text.literal(sit ? "Тихоня ждёт здесь" : "Тихоня следует за тобой"), true);
