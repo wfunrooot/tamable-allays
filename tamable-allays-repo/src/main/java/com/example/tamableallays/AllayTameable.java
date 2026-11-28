@@ -16,6 +16,10 @@ public interface AllayTameable {
 
     void setAllaySitting(boolean sitting);
 
+    long getAllayLastToggleTime();
+
+    void setAllayLastToggleTime(long time);
+
     default boolean isAllayTamed() {
         return getAllayOwnerUuid() != null;
     }
