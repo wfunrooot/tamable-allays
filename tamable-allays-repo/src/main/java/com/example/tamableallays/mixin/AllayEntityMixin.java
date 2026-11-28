@@ -22,6 +22,8 @@ public abstract class AllayEntityMixin extends PathAwareEntity implements AllayT
     private UUID tamableallays$owner;
     @Unique
     private boolean tamableallays$sitting;
+    @Unique
+    private long tamableallays$lastToggle = -1000L;
 
     protected AllayEntityMixin(EntityType<? extends PathAwareEntity> entityType, World world) {
         super(entityType, world);
@@ -45,6 +47,16 @@ public abstract class AllayEntityMixin extends PathAwareEntity implements AllayT
     @Override
     public void setAllaySitting(boolean sitting) {
         this.tamableallays$sitting = sitting;
+    }
+
+    @Override
+    public long getAllayLastToggleTime() {
+        return tamableallays$lastToggle;
+    }
+
+    @Override
+    public void setAllayLastToggleTime(long time) {
+        this.tamableallays$lastToggle = time;
     }
 
     // Сохранение в NBT (переживает перезапуск мира и выгрузку чанка)
